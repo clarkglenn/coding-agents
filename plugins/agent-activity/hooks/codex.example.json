@@ -1,0 +1,82 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"@PLUGIN_ROOT@/codex_plan.py\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PreModelRequest": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"@PLUGIN_ROOT@/codex_plan.py\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "^(?:Bash|mcp__.*__(?:search|lookup|read|list)(?:_.*)?)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"@PLUGIN_ROOT@/codex_plan.py\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "^update_plan$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"@PLUGIN_ROOT@/codex_plan.py\"",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "^(?:Bash|mcp__.*__(?:search|lookup|read|list)(?:_.*)?)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"@PLUGIN_ROOT@/codex_plan.py\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PostModelRequest": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"@PLUGIN_ROOT@/codex_plan.py\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"@PLUGIN_ROOT@/codex_plan.py\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}
