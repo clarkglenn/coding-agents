@@ -1,0 +1,9 @@
+{
+  "name": "herdr-test-pane",
+  "version": "0.1.1",
+  "description": "Show agent test runs and results in a Herdr side pane.",
+  "author": {
+    "name": "clarkglenn"
+  },
+  "hooks": "./hooks/failure.json"
+}

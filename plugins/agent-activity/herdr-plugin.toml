@@ -1,0 +1,18 @@
+id = "local.agent-activity"
+name = "Agent Checklist"
+version = "0.2.0"
+min_herdr_version = "0.9.5"
+description = "Show a live checklist when Codex publishes a multi-step plan."
+platforms = ["macos", "linux"]
+
+[[actions]]
+id = "toggle"
+title = "Toggle Agent Checklist in this tab"
+contexts = ["pane", "workspace"]
+command = ["python3", "checklist.py", "toggle"]
+
+[[panes]]
+id = "checklist"
+title = "Agent Checklist"
+placement = "split"
+command = ["python3", "checklist.py", "view"]

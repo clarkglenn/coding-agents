@@ -17,6 +17,12 @@ Consider CPU, allocations, and I/O at realistic data sizes and call frequencies.
 - Use `ReadOnlySpan<T>` for synchronous parsing or slicing that avoids an allocation or copy, and `Span<T>` for writing into an existing buffer.
 - Batch I/O where practical, fetch only what is needed, and stream large results when practical. Measure significant optimizations with representative workloads.
 
+## Planning
+
+Share a brief finding when research changes the answer or approach.
+
+In Codex, use the plan tool during implementation. In `/plan` mode, include a Markdown checklist of implementation steps in the proposed plan, then use those steps to start the live checklist if the plan is approved.
+
 ## Verification and final summary
 
 Check the changed behavior through its normal entry point. Run focused builds or tests, and add a regression test when existing coverage would miss a likely failure.

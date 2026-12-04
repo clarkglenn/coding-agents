@@ -35,6 +35,10 @@ if it is missing, recover it from available context rather than inventing it.
   mechanical `Why:`, `What:`, and `Verification:` labels; paragraph count is flexible.
 - Scale detail to the change. Use bullets when several distinct changes need
   them, and honor explicit user requests and established repository conventions.
+- Hard-wrap body prose at 72 columns using actual newlines. Preserve blank
+  lines between paragraphs and keep long URLs or other unbreakable tokens intact.
+  Check line widths in the exact message passed to Git, and use `git commit -F`
+  with a message file to preserve the wrapping when creating or amending a commit.
 - Target a body of at most 500 characters, excluding the title and its separating
   blank line. Count spaces and newlines in the body before finalizing, and trim
   repetition to fit. Keep the motivation, key change, verification, and material

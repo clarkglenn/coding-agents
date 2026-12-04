@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "entries": {
+    "builder": {
+      "source": "github.com/clarkglenn/clarkglenn-agent/agents/builder.md",
+      "kind": "agent",
+      "type": "github-subdir",
+      "installed_at": "2026-12-04T14:51:54.446348+01:00",
+      "repo_url": "https://github.com/clarkglenn/clarkglenn-agent.git",
+      "subdir": "builder.md",
+      "version": "8a6b0be",
+      "tree_hash": "735e0e80023924a9032a0b22398e969abdd894e0",
+      "commit": "8a6b0be421ec6614bf8b422c439dc308a52faeaf",
+      "file_hashes": {
+        "builder.md": "sha256:780aaad1262294ed25e45f4ed3d7a79c6de42c26692d81b2554f411ec76e37df"
+      }
+    },
+    "reviewer": {
+      "source": "github.com/clarkglenn/clarkglenn-agent/agents/reviewer.md",
+      "kind": "agent",
+      "type": "github-subdir",
+      "installed_at": "2026-12-04T14:51:54.464279+01:00",
+      "repo_url": "https://github.com/clarkglenn/clarkglenn-agent.git",
+      "subdir": "reviewer.md",
+      "version": "8a6b0be",
+      "tree_hash": "7579208096a433e1b752a925a4194443a2e9a226",
+      "commit": "8a6b0be421ec6614bf8b422c439dc308a52faeaf",
+      "file_hashes": {
+        "reviewer.md": "sha256:b79dbca12835d1858ab82f62f7e28a16d8d440692b0f9f1696938d54d13118d8"
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "coding-agents",
+  "description": "Local plugins for coding agents.",
+  "owner": {
+    "name": "clarkglenn"
+  },
+  "plugins": [
+    {
+      "name": "herdr-test-pane",
+      "source": "./plugins/herdr-test-pane"
+    }
+  ]
+}

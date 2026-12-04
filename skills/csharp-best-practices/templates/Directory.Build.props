@@ -1,0 +1,49 @@
+<Project>
+  <!--
+    Strict baseline. Place this file at the repo root (or solution root) so
+    every project under it inherits these settings automatically — no need
+    to repeat them in each .csproj. The flags below are the non-negotiable
+    safety net (SKILL.md "Non-negotiable defaults"): do not relax them to
+    silence an error — fix the code instead.
+  -->
+  <PropertyGroup>
+    <!-- Target / language: .NET 8/9, C# 12/13 features (primary constructors,
+         collection expressions, required members) available everywhere. -->
+    <TargetFramework>net9.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+
+    <!-- Nullable reference types — idioms.md §10. "Missing" becomes part of
+         the type; #nullable disable in a file is a code-review red flag. -->
+    <Nullable>enable</Nullable>
+
+    <!-- Strictness — the whole point. Empty WarningsAsErrors means ALL
+         warnings (including CS8509, the exhaustiveness check in idioms.md
+         §5) are errors, not just the ones listed in WarningsAsErrors. -->
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <WarningsAsErrors />
+
+    <!-- Built-in analyzers (Microsoft.CodeAnalysis.NetAnalyzers, shipped with
+         the SDK) at maximum strictness, including style rules. -->
+    <EnableNETAnalyzers>true</EnableNETAnalyzers>
+    <AnalysisLevel>latest-all</AnalysisLevel>
+    <AnalysisMode>AllEnabledByDefault</AnalysisMode>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+
+    <!-- Reproducible builds; CI sets the CI environment variable. -->
+    <Deterministic>true</Deterministic>
+    <ContinuousIntegrationBuild Condition="'$(CI)' == 'true'">true</ContinuousIntegrationBuild>
+  </PropertyGroup>
+
+  <!--
+    Diagnostics intentionally downgraded from the "AllEnabledByDefault"
+    analyzer set, with a one-line reason each. Keep this list short — every
+    entry is a rule the team agreed doesn't pay for itself here. Do NOT add
+    entries to silence a one-off; fix the code or add a targeted
+    #pragma/[SuppressMessage] with its own justification instead.
+  -->
+  <PropertyGroup>
+    <!-- CA1812 fires on types only constructed via DI containers/reflection. -->
+    <NoWarn>$(NoWarn);CA1812</NoWarn>
+  </PropertyGroup>
+</Project>

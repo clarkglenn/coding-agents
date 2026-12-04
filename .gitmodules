@@ -1,0 +1,3 @@
+[submodule "plugins/herdr-diagrams"]
+	path = plugins/herdr-diagrams
+	url = https://github.com/jellespijker/herdr-diagrams.git

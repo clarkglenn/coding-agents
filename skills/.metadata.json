@@ -1,35 +1,257 @@
 {
   "version": 1,
   "entries": {
+    "agent-teams": {
+      "source": "github.com/clarkglenn/clarkglenn-agent/skills/agent-teams",
+      "type": "github-subdir",
+      "installed_at": "2026-12-04T14:51:47.101019+01:00",
+      "repo_url": "https://github.com/clarkglenn/clarkglenn-agent.git",
+      "subdir": "skills/agent-teams",
+      "version": "8a6b0be",
+      "tree_hash": "baeaad3054ae99b9e6fa2566a55071701de027d6",
+      "commit": "8a6b0be421ec6614bf8b422c439dc308a52faeaf",
+      "file_hashes": {
+        "SKILL.md": "sha256:7b46acb8ca37efe24ee36b7efed211ed92f4c58db967d2f51c9f150d421b5d8b",
+        "references/orchestration.md": "sha256:8f9cd80296dedccf500721dc825d09fe76d6bee978d0dd36da49442001b25b23"
+      }
+    },
+    "csharp-best-practices": {
+      "source": "github.com/clarkglenn/clarkglenn-agent/skills/csharp-best-practices",
+      "type": "github-subdir",
+      "installed_at": "2026-12-04T14:51:47.149446+01:00",
+      "repo_url": "https://github.com/clarkglenn/clarkglenn-agent.git",
+      "subdir": "skills/csharp-best-practices",
+      "version": "8a6b0be",
+      "tree_hash": "ed956cfffdee001667f17c55c5bdc15694ab1a85",
+      "commit": "8a6b0be421ec6614bf8b422c439dc308a52faeaf",
+      "file_hashes": {
+        "SKILL.md": "sha256:360cf8731c2a5f4d3092b8c9bb04516c36d39046e9951d85cc9f3f08075a4a81",
+        "references/idioms.md": "sha256:5b5c909f55e3cf5270a7bc83decea8b3244fe6a87488948138438dad67fe7e47",
+        "references/serialization-and-identity.md": "sha256:174e2a6f27ffd9dd18a5bc92f4e490489120dd38f12f9541a82179bd636a6df3",
+        "templates/AppException.cs": "sha256:ca62a80c354123097c8af56f410a8bbf390406c839a3fd44b2cb51f4a03c4ceb",
+        "templates/Directory.Build.props": "sha256:2dedd604419a2be77d8d5c780f61b82f1903e76f76e6c9391468e5de20339c1e",
+        "templates/DiscriminatedUnion.cs": "sha256:28bdf3eb3208e9e085090ec995e771162ef64ded9ba1b8d1f9c050ff8d4df691",
+        "templates/Entity.cs": "sha256:016cfb9ddcee6f2a119e52f4f9e417125eeca634c5ec846afb01305e9fc79006",
+        "templates/EntityTests.cs": "sha256:5c157e9d8f1054796913f7598291698187378b3f9182265bd859b7991d817a05",
+        "templates/Result.cs": "sha256:9c1401a8b73c460652376b9b654136b72eec31dd704566b8316c9771498e9d13",
+        "templates/StronglyTypedId.cs": "sha256:ca0a20dd1fde35568a5289fbcd2fcaadab17899d8c60f9f6e0c3001d2dfa90f5",
+        "templates/ValueObject.cs": "sha256:d5d83f98bc169acc25ec14f7747151f8bf748eeb9cc0994289b4654f5e1eeb20"
+      }
+    },
+    "design-principles": {
+      "source": "github.com/clarkglenn/clarkglenn-agent/skills/design-principles",
+      "type": "github-subdir",
+      "installed_at": "2026-12-04T14:51:47.187254+01:00",
+      "repo_url": "https://github.com/clarkglenn/clarkglenn-agent.git",
+      "subdir": "skills/design-principles",
+      "version": "8a6b0be",
+      "tree_hash": "3919e29c11d5b87f26c8cd7588a0549dff5b852b",
+      "commit": "8a6b0be421ec6614bf8b422c439dc308a52faeaf",
+      "file_hashes": {
+        "SKILL.md": "sha256:3f80e117eb6f6ae61c46d6dceac454df6331e2811b5d7bcf0ce7eacc32529638",
+        "references/principles.md": "sha256:274d94a0845be627c0debf3ac1c17e254cbda4b31b8c5cf90044ded2ae3c980f"
+      }
+    },
+    "github": {
+      "source": "github.com/clarkglenn/clarkglenn-agent/skills/github",
+      "type": "github-subdir",
+      "installed_at": "2026-12-04T14:51:47.20785+01:00",
+      "repo_url": "https://github.com/clarkglenn/clarkglenn-agent.git",
+      "subdir": "skills/github",
+      "version": "8a6b0be",
+      "tree_hash": "0887c63f72f842681c161d79c595247beda2222c",
+      "commit": "8a6b0be421ec6614bf8b422c439dc308a52faeaf",
+      "file_hashes": {
+        "SKILL.md": "sha256:b26419f2103d4274660f0216c8703e224300618f8e6545dfea3fbbcdf66a3edd"
+      }
+    },
+    "gof-patterns": {
+      "source": "github.com/clarkglenn/clarkglenn-agent/skills/gof-patterns",
+      "type": "github-subdir",
+      "installed_at": "2026-12-04T14:51:47.243812+01:00",
+      "repo_url": "https://github.com/clarkglenn/clarkglenn-agent.git",
+      "subdir": "skills/gof-patterns",
+      "version": "8a6b0be",
+      "tree_hash": "c19ab85b61519378adcf0588e7ae8b702c6aab63",
+      "commit": "8a6b0be421ec6614bf8b422c439dc308a52faeaf",
+      "file_hashes": {
+        "SKILL.md": "sha256:0b670ea36dbf407419826102e4385ae1c63487850793260cca88badbbc1dc435",
+        "references/behavioral.md": "sha256:9b9e1b6189ce456fefb0269582ab9c2ac2b810a7af4053f6a88bee776539c6cc",
+        "references/creational.md": "sha256:8ee351b95af9d15ae7462caaded79eeb0158a1adc827d59f50c66a8e61d240ab",
+        "references/structural.md": "sha256:cb0667a6f11afa9c4f77896430b151df7d38b57fbe305119b62a7d36c67c2af1"
+      }
+    },
+    "lang-template": {
+      "source": "github.com/clarkglenn/clarkglenn-agent/skills/lang-template",
+      "type": "github-subdir",
+      "installed_at": "2026-12-04T14:51:47.263128+01:00",
+      "repo_url": "https://github.com/clarkglenn/clarkglenn-agent.git",
+      "subdir": "skills/lang-template",
+      "version": "8a6b0be",
+      "tree_hash": "2d35d9760d474396a4b3ba53cd5d7924a4d5967f",
+      "commit": "8a6b0be421ec6614bf8b422c439dc308a52faeaf",
+      "file_hashes": {
+        "SKILL.md": "sha256:329ff94e8fddebd7d4ed492b300acc4356373f9def4157fdb3bfd452c081b8e5"
+      }
+    },
+    "security-web": {
+      "source": "github.com/clarkglenn/clarkglenn-agent/skills/security-web",
+      "type": "github-subdir",
+      "installed_at": "2026-12-04T14:51:47.334698+01:00",
+      "repo_url": "https://github.com/clarkglenn/clarkglenn-agent.git",
+      "subdir": "skills/security-web",
+      "version": "8a6b0be",
+      "tree_hash": "6fb6d91fec1965a784d8f727ac44f5bd0bd738e7",
+      "commit": "8a6b0be421ec6614bf8b422c439dc308a52faeaf",
+      "file_hashes": {
+        "SKILL.md": "sha256:8b0851f9adfe850b9b1050f79e40619698c53897a174b0e774042b6cd645fce9",
+        "references/aspnetcore.md": "sha256:6de97b5da7ee547b9535750a7191c212baa9f505b0447ed5751b1e9899256ca9",
+        "references/azure-functions.md": "sha256:bd0529ee09972315948538cd66bcaa00539217b05008e4f3fd8e88cf5c1a2fdf",
+        "references/backend.md": "sha256:538b5d4db7deab9605906dff88831a77e999256fcdc911eb7fdff96e282d7840",
+        "references/blazor.md": "sha256:49a09461fe8148e01a34b6af112b783843e50b075c9d8f0e08cfb752c5ef7dad",
+        "references/efcore.md": "sha256:16b6e3774f71abeea57562ea6d26ed70fa24325b6ed825fa757ed86bfb16cd49",
+        "references/frontend.md": "sha256:f6161d3db18f3f4c337bf7d57ce8612fb1711295986b5dabfc53455dbfa7df3b",
+        "templates/cors.md": "sha256:a2a90984aedf2cdef3cc5536d505b3991e0d6a499e0d58883b270d078b8fab4d",
+        "templates/finding.md": "sha256:ff10c5a8e7034bab9fd11abe608d5bf5bc5ac7eb7f5435c18b004d8507f61794",
+        "templates/input-validation.cs": "sha256:7ac422244d0cede4cf30f22501eb5765601a51014ada192e22a0ef2a1db41fc3",
+        "templates/review-checklist.md": "sha256:81ddb49202cf564d145fd0b7fae35f2aebf001b01362a6bf5757bd4265c31055",
+        "templates/security-headers.md": "sha256:9b9416aca6163a40c52f27182a13f36a95d83294d658729146e260a9b23ce5f2"
+      }
+    },
     "skillshare": {
       "source": "github.com/runkids/skillshare/skills/skillshare",
       "type": "github-subdir",
-      "installed_at": "2026-11-16T17:06:11.025594+01:00",
+      "installed_at": "2026-11-26T18:25:59.304151+01:00",
       "repo_url": "https://github.com/runkids/skillshare.git",
       "subdir": "skills/skillshare",
-      "version": "4d50226",
-      "tree_hash": "0aaa44940cd43209aa6b5bcdb67f6e7f051d8846",
-      "commit": "4d502267d065bb030a8f65124ccf7cf15eb0ee23",
+      "version": "7fd2eaa",
+      "tree_hash": "c5e7bdd8b3a91884528c23f2f794c944be40f94e",
+      "commit": "7fd2eaa68d348e5274d681934097afba3b20b368",
       "file_hashes": {
-        "SKILL.md": "sha256:e8e4e3def1eced4b4b349f642bb76d9850650dcce26461c17eba03e64b868aee",
+        "SKILL.md": "sha256:4307f575b0a0975983edc7c621049cbb823504de3385a29b92723ede92e62b44",
         "references/TROUBLESHOOTING.md": "sha256:6964001f3f1fcbaadf0daae7478724ffd12196c20c7b3762876385670660cd99",
         "references/audit-review.md": "sha256:8ce54d8440a56078da8d7a1849000ae985346c950de3c49164eab21049ff2924",
         "references/audit.md": "sha256:d02da887bdc52a5656527400060fca9ccd3c9a409b8e92c79eb7eb3232398937",
         "references/backup.md": "sha256:d794b66b18120cfaae0dcb3773031a08426895fd618d02393337a1eb57f98f6f",
         "references/extras.md": "sha256:0845bb01f48b1ee6c91eee756319e301b224cec0f944b90dbee370934d0dbb57",
-        "references/hooks.md": "sha256:8b86c9eb41e5f4b9d7036d2ddec4b364f59f496b211098bbbd11cd937370fe92",
+        "references/hooks.md": "sha256:57133feb08f3ad1ca774c9450bcf8ddc79755b990cd44b7b84076019e9cb4bc1",
         "references/init.md": "sha256:bd5206d3f614c6c32b1c930cc07dd93fe893bb041838af12b612f17f55af78e3",
-        "references/install.md": "sha256:fdd11af011c9a6327495dfbdc49e18a99758edeed578d2c00a28d00ff45c0974",
+        "references/install.md": "sha256:68d159a3c857b219e0bd91a503aabf7cadb82c6b499cf14bbfd0c94e8cbf51f4",
         "references/log.md": "sha256:f726e59328ac1cb367cd7d5eaa257149d7f56ef5c650d9e0f9c7a091c0f9c442",
-        "references/mcp.md": "sha256:5c1fab1311aba64e133b23ff5fd321015a49a3a23dd30946c18135e471ef4818",
+        "references/mcp.md": "sha256:7654a4f9b6f7be1f4db23dad42df2847da066a8691616c15c9e3e6750226fc33",
         "references/memory-review.md": "sha256:e9fabed005f282c6702788bfe1a01aeca986184d48eadccf3ef0e9f4e465f5e3",
-        "references/native-agents.md": "sha256:ad4696441bf8bb2b8bac327e9a409c637fa994b6e6ba92f3d7112ee0d71006e0",
-        "references/plugins.md": "sha256:cb7f6a4fed0097206df5b5db30e9ea97a6c9dda794874849c43e9bb2ffd4b9af",
-        "references/status.md": "sha256:a63b2935f280f47dbdcd790c97149173f913710319d61d3e0cbf911e9528ee8b",
+        "references/native-agents.md": "sha256:31b8b5255344310cf259dac99eff19e609ca3d6b99558e66a7cbe5033e2f02d4",
+        "references/plugins.md": "sha256:fa31c9f122f17ff83a6f67aa83f2d766a2d1a0e99084c80d4b0b26a2c582087b",
+        "references/status.md": "sha256:f6f88eeb1b6325a0fe6f390ccbf1db0f64d063fec43efe19beff8126ffbf8f9f",
         "references/sync.md": "sha256:aa2740ae9f92181e318f077ae85250cc8041914dfea67123975de30730276511",
-        "references/targets.md": "sha256:336a1e874696111c27102f07d9c0f5299d0856fc47707f49c4d355383c12f822",
-        "references/trash.md": "sha256:e53ddc74ccf633d1c67481e616df584542dd882bac3a10e0857459628322f219",
+        "references/targets.md": "sha256:f0b2db33056ee697402b3fbcc172379ab25490751237d0159168a56d6778613f",
+        "references/trash.md": "sha256:2c708df8e50b415b51713bddfbdb8ea95620e35ed49110946fcfcd0047c66945",
         "scripts/run.sh": "sha256:e434ebdb7d3ae0b37c00ddc36687bc975da9e766b8cb863f9aed9a624ebbdfa9"
+      }
+    },
+    "solid-principles": {
+      "source": "github.com/clarkglenn/clarkglenn-agent/skills/solid-principles",
+      "type": "github-subdir",
+      "installed_at": "2026-12-04T14:51:47.362707+01:00",
+      "repo_url": "https://github.com/clarkglenn/clarkglenn-agent.git",
+      "subdir": "skills/solid-principles",
+      "version": "8a6b0be",
+      "tree_hash": "8aff98cffaadd319973248bbe73fe629b5991970",
+      "commit": "8a6b0be421ec6614bf8b422c439dc308a52faeaf",
+      "file_hashes": {
+        "SKILL.md": "sha256:0d151cfe7587a6abac824059871fe5727fc9c266267aa6e2a0182c693ce736fb",
+        "references/principles.md": "sha256:3a25d111c526c1c9ee37fdce088af55af87e0f4b4462765144ee75dca08d7031"
+      }
+    },
+    "sqlite-dev": {
+      "source": "github.com/clarkglenn/clarkglenn-agent/skills/sqlite-dev",
+      "type": "github-subdir",
+      "installed_at": "2026-12-04T14:51:47.416829+01:00",
+      "repo_url": "https://github.com/clarkglenn/clarkglenn-agent.git",
+      "subdir": "skills/sqlite-dev",
+      "version": "8a6b0be",
+      "tree_hash": "6d5a052e759f240b6e47f84cbff6cd135492b21a",
+      "commit": "8a6b0be421ec6614bf8b422c439dc308a52faeaf",
+      "file_hashes": {
+        "SKILL.md": "sha256:5f6db1c5f493da3d9e3acdd9813e9193d7bdaf9d719405d68c8faacf56cc3612",
+        "references/efcore.md": "sha256:3d5fa3757d3d128f65ec4352ca4b50b064e67e7e853d4d81c28e7147058787fe",
+        "references/naming.md": "sha256:970cad6bc6f5b1b95b81d02ba4372783dae9b81cc87c26a2a1ea5a0e14d4f71b",
+        "references/portability.md": "sha256:6ad18f1f18a4de9ec8079e2fa4bcadb8cba439409842dc217d3ecb5ff4179b9c",
+        "references/production.md": "sha256:5579c4f5fcd8c26c472046605fa42dc62d9f13dfbef623a031c7056e85530961",
+        "references/types.md": "sha256:b8b19902006d0ca1664f2a33b82888f0e8010c8bf1a059a621fb2d30317f23d7",
+        "templates/AppDbContext.cs": "sha256:15d04af21d8b11604c1eb0107ee4f28725fa7d6a88d3a5789a7eb1ce523df39c",
+        "templates/AzureSqlAuthenticationInterceptor.cs": "sha256:3e154883ee7e27b4746724e38a0d223002bc15c5e6074e68f8ffb2f590790b2b",
+        "templates/Entities.cs": "sha256:0094060d6f4fe10d46e1a1afab7078cfb1bd3e79c67ab6c909e42ee3d8c7306a",
+        "templates/ServiceCollectionExtensions.cs": "sha256:c08596ceb2635c5ce6262992e193f6f206cb7ab13629352ca0f1f42762316920",
+        "templates/SqlitePragmaInterceptor.cs": "sha256:e69100ed34846e7dd85fe260d9e630cf2404fed021c9483e8415d0893d40b15e"
+      }
+    },
+    "sqlserver-dba": {
+      "source": "github.com/clarkglenn/clarkglenn-agent/skills/sqlserver-dba",
+      "type": "github-subdir",
+      "installed_at": "2026-12-04T14:51:47.468664+01:00",
+      "repo_url": "https://github.com/clarkglenn/clarkglenn-agent.git",
+      "subdir": "skills/sqlserver-dba",
+      "version": "8a6b0be",
+      "tree_hash": "c3cf7446b262df5ac3944ca28c3dc6adee97a244",
+      "commit": "8a6b0be421ec6614bf8b422c439dc308a52faeaf",
+      "file_hashes": {
+        "SKILL.md": "sha256:0a8805c66f4ab0fd2980be508b0b1f8199df37a480e3511598d8fd9b82f5016a",
+        "references/enums.md": "sha256:0f6b59b01f433ec2b29e5e8f229cfa06c78beb5f6140b7ba4e032772bae008ea",
+        "references/functions.md": "sha256:b32309ded2f26d7ef9582c896056bff89c31944a66c5fabc8be910dd69ce607a",
+        "references/generated-columns.md": "sha256:e251e35b3ccb5383265aaf5e1d0777253dedc5e1a4429d5085feeefac992f7e3",
+        "references/json.md": "sha256:43a4a32d8a9168c6b1225fe402047e760119fc7522898a29a19b3706b1280557",
+        "references/keys.md": "sha256:899161f4ed5ec932b345c4b1c4ab33d86659f250f7c938a73ae36d8d1cd59a3d",
+        "references/naming.md": "sha256:c018ebd8bfb6571c99bdf5c9645ec1d2369cb54e050a742d1cd8ae954b314c07",
+        "templates/json-document.sql": "sha256:f9bbc8a526ec00e1035601c6c9754337ae02b670bcac6f8cf8a74c73d76901fd",
+        "templates/migration.sql": "sha256:eda7ee91c9109505d8dc3c5f6b9d3bb634aa97abfd9cba72678653600ac08b78",
+        "templates/procedure.sql": "sha256:db8de2408220b729389470dfb27aab96c6c925297770ba26c317b25c9ea807d5",
+        "templates/schema.sql": "sha256:eb4d509dfce17f257cc84ae939df8f92c4ced1192f1fd7729e223894f371eac0"
+      }
+    },
+    "tdd-specs": {
+      "source": "github.com/clarkglenn/clarkglenn-agent/skills/tdd-specs",
+      "type": "github-subdir",
+      "installed_at": "2026-12-04T14:51:47.491184+01:00",
+      "repo_url": "https://github.com/clarkglenn/clarkglenn-agent.git",
+      "subdir": "skills/tdd-specs",
+      "version": "8a6b0be",
+      "tree_hash": "b5315ab35a94de7478f3b4f4e21206223fa14d7a",
+      "commit": "8a6b0be421ec6614bf8b422c439dc308a52faeaf",
+      "file_hashes": {
+        "SKILL.md": "sha256:f9fea185855386fb5f95c19bb3d7a975ff42fd9ec4e3613882e3e0906e5033a8",
+        "templates/PLAN.md": "sha256:913dfa01506099d9890f18ab94c802660999e517f4b0201455468bedf2502784",
+        "templates/STORIES.md": "sha256:8e62e7a17c4e68833f8511e4a2ff01e455f763923131cfbddba6ccedad737e44"
+      }
+    },
+    "team": {
+      "source": "github.com/clarkglenn/clarkglenn-agent/skills/team",
+      "type": "github-subdir",
+      "installed_at": "2026-12-04T14:51:47.51352+01:00",
+      "repo_url": "https://github.com/clarkglenn/clarkglenn-agent.git",
+      "subdir": "skills/team",
+      "version": "8a6b0be",
+      "tree_hash": "613cd6ea57ba20d1aabb9c35e61c335d9f7196a2",
+      "commit": "8a6b0be421ec6614bf8b422c439dc308a52faeaf",
+      "file_hashes": {
+        "SKILL.md": "sha256:11062776027ad8cb737dfe8facee1eb146ff8d16f1b1632c9bcf13c7aca21f07",
+        "background.md": "sha256:f1e3fb58b7406557808f83b9fc6835ce74408e8db8fb6826c87fec92bc5631a4",
+        "tech.md": "sha256:ee9cd14050d211d1d3fd1186d7253e2864f3130d544397392b8d311d87977f87"
+      }
+    },
+    "user-stories": {
+      "source": "github.com/clarkglenn/clarkglenn-agent/skills/user-stories",
+      "type": "github-subdir",
+      "installed_at": "2026-12-04T14:51:47.541198+01:00",
+      "repo_url": "https://github.com/clarkglenn/clarkglenn-agent.git",
+      "subdir": "skills/user-stories",
+      "version": "8a6b0be",
+      "tree_hash": "2eb37487fbcd06a872c23aa1f8aa4225f1c7ce02",
+      "commit": "8a6b0be421ec6614bf8b422c439dc308a52faeaf",
+      "file_hashes": {
+        "SKILL.md": "sha256:a51fded99e10ccfe306fcd00a0c604022b8a9a40a3fb618088f73010684c4f45",
+        "assets/STORIES.template.md": "sha256:efb11fefd8be04e1998c0465f163650e9a34662ba48190acecb2a4db361ccfd5",
+        "references/invest-and-quality.md": "sha256:d9691922445b4bfd1d8252402caff032fc4a512a049ca28e9e1b45e9fc4cd609"
       }
     }
   }
