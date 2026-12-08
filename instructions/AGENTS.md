@@ -28,3 +28,9 @@ In Codex, use the plan tool during implementation. In `/plan` mode, include a Ma
 Check the changed behavior through its normal entry point. Run focused builds or tests, and add a regression test when existing coverage would miss a likely failure.
 
 Explain consequential decisions, material assumptions, and effects on callers, stored data, or configuration. Mention alternatives only when they clarify a trade-off. Report what passed, what remains unverified, and which performance effects were measured or expected.
+
+## Default Codex workflow
+
+At the start of each new Codex session, use the `load` skill to load the
+`pstack` group once. Then read `~/.codex/skills/poteto-mode/SKILL.md`
+and follow Poteto Mode by default unless I ask for a different workflow.

@@ -1,20 +1,6 @@
 ---
 name: csharp-best-practices
-description: >-
-  Idiomatic C# (.NET 8/9, C# 12/13) conventions and best practices: nullable
-  reference types and `Directory.Build.props` strictness, type-level modeling
-  with `record`/`record struct`/sealed hierarchies, strongly-typed IDs,
-  exhaustive `switch` expressions, `Result<T, TError>` for expected failures
-  with exceptions reserved for faults, async/await and `CancellationToken`
-  rules, preferring LINQ pipelines over imperative `foreach`/`for` loops and
-  `switch`/expression-bodied members over statement-based branching with
-  reassigned locals, and the project rule that every entity overrides
-  `ToString()` and serializes via an explicit DTO. Use when writing new C#,
-  doing code review,
-  setting up a `Directory.Build.props`, modeling a domain type, or answering
-  "what is the idiomatic C# way to do this" questions. Ships ready-to-copy
-  templates for value objects, entities, strongly-typed IDs, `Result`,
-  exceptions, discriminated unions, and TUnit tests.
+description: Use when choosing or reviewing a C# type, signature, serialization contract, async API, or control flow. Includes strongly typed IDs, error modeling, compiler settings, and C# templates.
 ---
 
 # C# Best Practices & Idioms
@@ -39,6 +25,8 @@ This skill is about *idioms and conventions*. For OO design pressure use
 
 ## How to use this skill
 
+Follow the target repository’s language version, compiler settings, wire contracts, and test framework. Adapt the templates to those choices. For control flow, use LINQ when the transformation reads clearly and a loop when it makes branching or early exit easier to follow.
+
 1. Match the symptom in the decision guide to a rule.
 2. Open `references/idioms.md` for that rule's full rationale, a bad example,
    the idiomatic refactor, and when *not* to apply it.
@@ -46,14 +34,11 @@ This skill is about *idioms and conventions*. For OO design pressure use
    already encode the conventions below (`Directory.Build.props` strictness,
    `ToString`, equality-by-id, explicit DTOs) so you start compliant instead
    of retrofitting.
-4. Apply the smallest change that removes real pain. Strictness is earned by
-   demonstrated bugs, not applied as ceremony — but the *defaults* here
-   (nullable reference types, warnings-as-errors, no `async void`) are
-   non-negotiable because their failure mode is silent.
+4. Apply the rule to the affected code. Change project-wide compiler settings only when the task calls for it.
 
 ## Project rule: every entity overrides `ToString()`; wire shapes are explicit DTOs
 
-This is a hard convention in this codebase, not a suggestion.
+Use these conventions for new entities and wire contracts where the repository adopts them.
 
 - **`ToString()`** — every type with identity or non-trivial state overrides
   `ToString()` to return a short, single-line, human-readable identifier for
@@ -90,7 +75,7 @@ demonstrates it.
 | An `enum` member needs to carry extra data | Use a `sealed record` hierarchy instead | idioms.md §2 |
 | Object can be in contradictory states (loading + error + data) | Model with a `sealed record` hierarchy (discriminated union) | idioms.md §3, templates/DiscriminatedUnion.cs |
 | Two `Guid`/`string`/`int` IDs got swapped at a call site | Wrap in a strongly-typed `readonly record struct` ID | idioms.md §4, templates/StronglyTypedId.cs |
-| `switch` expression silently misses a new case | Exhaustive `switch` over a `sealed` hierarchy, no `_` arm, CS8509 as error | idioms.md §5 |
+| `switch` expression silently misses a new case | Explicit case tests, or an abstract operation implemented by each subtype | idioms.md §5 |
 | Magic literals/flags scattered through config | `static readonly`/`const` + `required`/`init` | idioms.md §6 |
 | Throwing for an expected, recoverable failure | Return `Result<T, TError>` | idioms.md §7, templates/Result.cs |
 | `catch (Exception e)` then inspect `e.Message` | Typed `catch` clauses + exception filters | idioms.md §8, templates/AppException.cs |
@@ -124,12 +109,12 @@ demonstrates it.
 | `templates/StronglyTypedId.cs` | Strongly-typed ID wrapping `Guid`, with validation and `ToString` |
 | `templates/Result.cs` | `Result<T, TError>` + `Ok`/`Err`/`Map`/`Match`/`Bind` helpers |
 | `templates/AppException.cs` | Typed exception hierarchy for unexpected faults, with `Data` context |
-| `templates/DiscriminatedUnion.cs` | State modeled as a `sealed record` hierarchy with exhaustive `switch` |
+| `templates/DiscriminatedUnion.cs` | State modeled as a `sealed record` hierarchy with explicit case handling |
 | `templates/EntityTests.cs` | TUnit conventions: `[Test]`, `[Arguments]`, `Assert.That`, async tests |
 
-## Non-negotiable defaults
+## Defaults for new projects
 
-These are silent-failure rules; apply them everywhere from day one:
+When establishing conventions for a new C# project, start with these defaults.
 
 1. `<Nullable>enable</Nullable>` and `<TreatWarningsAsErrors>true</TreatWarningsAsErrors>`
    in `Directory.Build.props`.

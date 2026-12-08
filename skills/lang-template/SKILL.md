@@ -1,13 +1,13 @@
 ---
 name: lang-template
-description: TEMPLATE — copy this folder to create a language-specific best-practices skill (Python, Go, Rust, Ruby, Elixir, etc.). Rename the folder, update the frontmatter, fill in the sections, then delete this template.
+description: TEMPLATE — copy this folder to create a language-specific best-practices skill (Python, Go, Rust, Ruby, Elixir, etc.). Rename the folder, update the frontmatter, fill in the sections, use the copy for language-specific work.
 ---
 
 # [Language Name] Best Practices
 
 > 🛠️ **This is a template.** Copy this folder to
 > `.claude/skills/<language>-best-practices/`, rename it, and fill in.
-> Then delete this file (`lang-template/`). The `description` line above
+> Keep the original as a scaffold. The copied skill’s `description`
 > controls when Claude surfaces this skill — be specific about *when* it
 > applies.
 
@@ -25,7 +25,7 @@ next diff, leave it out.
 2. Rewrite the frontmatter `name` and `description` (concrete triggers:
    "use when writing Python, reviewing a `.py` file, or…").
 3. Fill in the sections below.
-4. Delete the original `lang-template/` so it doesn't load by accident.
+4. Enable the completed copy in your skill manager.
 
 ---
 
@@ -67,17 +67,10 @@ typed public API. Whatever's load-bearing for you.]
 
 ## Templates
 
-Drop ready-to-copy files in `templates/`:
-
-- `templates/strict.config.ext` — the project-default compiler/linter config
-- `templates/result.ext` — your Result/Either type
-- `templates/value-object.ext` — value-object pattern
-- `templates/entity.ext` — entity pattern
-- `templates/app-error.ext` — error hierarchy
+Add the compiler settings or example source files the finished skill actually
+uses. Link to each file after creating it in the copied skill.
 
 ## References
 
-Drop deeper-dive markdown in `references/`:
-
-- `references/idioms.md` — language-specific idioms
-- `references/anti-patterns.md` — what to avoid and why
+Add a reference when a language idiom or anti-pattern needs more explanation
+than the entry point allows. Link only the references shipped with the copy.

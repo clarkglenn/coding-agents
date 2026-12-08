@@ -17,9 +17,7 @@
          the type; #nullable disable in a file is a code-review red flag. -->
     <Nullable>enable</Nullable>
 
-    <!-- Strictness — the whole point. Empty WarningsAsErrors means ALL
-         warnings (including CS8509, the exhaustiveness check in idioms.md
-         §5) are errors, not just the ones listed in WarningsAsErrors. -->
+    <!-- Promote compiler warnings to build errors. -->
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <WarningsAsErrors />
 

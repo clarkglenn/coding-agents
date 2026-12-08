@@ -1,15 +1,6 @@
 ---
 name: design-principles
-description: >-
-  General object-oriented design principles for C# projects that are
-  NOT part of SOLID or the Gang of Four patterns — coupling and cohesion
-  (incl. connascence), DRY, YAGNI, KISS, separation of concerns, encapsulation
-  / information hiding, Tell Don't Ask, Law of Demeter, composition over
-  inheritance, program-to-an-interface, Command–Query Separation, Principle of
-  Least Astonishment, and fail-fast. Use when designing or refactoring modules,
-  reviewing code for coupling/duplication/leaky-abstraction smells, deciding
-  whether an abstraction earns its keep, or answering "is this good design /
-  which principle applies" questions that SOLID and GoF do not cover.
+description: Use when one change touches unrelated modules, callers reach through an object for its data, or a proposed abstraction adds indirection. Diagnose coupling, cohesion, encapsulation, and duplication in C#.
 ---
 
 # Design Principles in C# (beyond SOLID & GoF)
@@ -40,6 +31,8 @@ wrong place. Pick the abstraction that makes the *next* diff small.
   `gof-patterns`.
 
 ## How to use this skill
+
+Trace one concrete change through its callers. Identify which modules must change together and which caller would become simpler after the edit. For a specific substitution or extension problem, use [solid-principles](../solid-principles/SKILL.md).
 
 1. Match the symptom in the decision guide to a principle.
 2. Open `references/principles.md` for that principle's full before/after
@@ -109,9 +102,9 @@ wrong place. Pick the abstraction that makes the *next* diff small.
   can be a `Func<...>` parameter, decoupling with less ceremony. Reach for a
   named `interface` once it has more than one member or needs DI-container
   registration.
-- **`sealed` record hierarchies + exhaustive `switch` expressions** make
-  illegal states unrepresentable and trigger a compiler warning (CS8509) if a
-  case is missed — the strongest form of Fail Fast, enforced at compile time.
+- Model distinct states with records carrying only their own data. C# 12/13
+  type switches need a fallback. Use abstract members when every subtype
+  must implement an operation at compile time.
 - **Tell-Don't-Ask conflicts with DTOs/view models bound to UI or serialized
   as API contracts.** Those legitimately need to be *asked* (their properties
   read). Apply Tell-Don't-Ask to domain/service entities; let DTOs and

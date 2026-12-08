@@ -1,16 +1,9 @@
 ---
 name: agent-teams
 description: >-
-  How to orchestrate Claude Code's experimental Agent Teams — spawning
-  teammates as separate sessions, delegating work to them, and waiting for
-  results instead of doing the work yourself in the main thread. Use whenever a
-  task should run as parallel/independent workstreams: multi-file refactors,
-  reviewing or auditing many modules at once, exploring competing approaches or
-  hypotheses, research from several angles, or any "do A, B, and C in parallel"
-  / "spin up a team" / "have agents work on this" request. Also use to recall
-  the enable flag, teammate-mode config, coordination tools (SendMessage, task
-  list), hooks, and the delegate-don't-implement orchestration pattern, and to
-  avoid the anti-pattern of running everything sequentially in the lead session.
+  Set up and coordinate Claude Code Agent Teams when the user requests Claude
+  Code teammates or invokes a Claude Code workflow that explicitly uses teams.
+  Covers enabling teams, assigning work, communication and cleanup.
 ---
 
 # Agent Teams orchestration
@@ -26,19 +19,9 @@ coordinate through a shared mailbox and task list, and self-claim work.
 
 ## The one rule this skill exists to enforce
 
-**Delegate and wait. Do not implement the parallel work yourself in the lead
-session.** When a task decomposes into independent streams, the lead's job is
-to spawn teammates, assign/seed tasks, monitor, and synthesize — *not* to write
-module A then module B then the tests sequentially. If you catch yourself doing
-the work, stop and delegate it.
-
-- ❌ Anti-pattern: "Write the auth module, then the API, then the tests" → lead
-  does all three in order.
-- ✅ Pattern: spawn 3 teammates (auth / API / tests), assign clear tasks, then
-  **wait for all to finish before synthesizing**.
-
-If asked to proceed and teammates aren't done: do not start doing their work —
-wait, or steer them.
+Use this workflow inside Claude Code after a team has been requested. The lead
+assigns independent work, monitors teammates and synthesizes their results.
+When explaining the feature or its configuration, answer the question directly.
 
 ## Preflight — is it enabled?
 

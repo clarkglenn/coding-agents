@@ -1,11 +1,6 @@
 ---
 name: gof-patterns
-description: >-
-  Gang of Four design patterns reference for C# projects. Use when
-  choosing or implementing a design pattern, refactoring toward a known pattern,
-  reviewing code for pattern misuse, or answering "which pattern fits here"
-  questions. Covers all 23 creational, structural, and behavioral patterns with
-  idiomatic C# (.NET) examples and guidance on when (and when not) to use each.
+description: Use when choosing between named design patterns, implementing one in C#, or reviewing whether an existing pattern earns its indirection. Covers all 23 GoF patterns with simpler C# alternatives.
 ---
 
 # Gang of Four Patterns in C#
@@ -24,6 +19,8 @@ you have a *demonstrated* axis of change to absorb. A pattern installed
 speculatively adds coupling without buying any change-safety.
 
 ## How to use this skill
+
+Identify what varies independently and the caller that needs that flexibility. For interchangeable behavior, try a delegate first. A Strategy interface earns its place when callers need a shared contract beyond a single function.
 
 1. Identify the *kind* of problem from the decision guide below.
 2. Open the matching reference file for the full C# example and the

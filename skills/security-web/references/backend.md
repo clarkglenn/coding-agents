@@ -204,36 +204,53 @@ metadata endpoints.
 var resp = await _httpClient.GetAsync(request.ImageUrl);
 ```
 
-**Fix — allowlist + resolve + block private ranges:**
+**Fix for known upstream services.** Configure each approved HTTPS hostname
+and its permitted destination IP addresses from trusted deployment settings.
+Use a dedicated client. The callback below connects to a configured IP directly.
+The request URI keeps the hostname for TLS certificate validation and SNI.
 
 ```csharp
-var uri = new Uri(request.ImageUrl);
+// destinations is a startup-validated, case-insensitive hostname -> IPAddress[]
+// mapping. Configure only approved service addresses. Refresh it when they change.
+var handler = new SocketsHttpHandler
+{
+    AllowAutoRedirect = false,
+    UseProxy = false,
+    UseCookies = false,
+    ConnectCallback = async (context, ct) =>
+    {
+        var endpoint = context.DnsEndPoint;
+        if (endpoint.Port != 443 || !destinations.TryGetValue(endpoint.Host, out var addresses))
+            throw new HttpRequestException("Unapproved destination");
 
-if (uri.Scheme is not ("http" or "https"))
-    return BadRequest("Unsupported scheme");
-
-if (!AllowedHosts.Contains(uri.Host))
-    return BadRequest("Host not allowed");
-
-var addresses = await Dns.GetHostAddressesAsync(uri.Host);
-if (addresses.Any(IsPrivateOrLinkLocalOrMetadata))
-    return BadRequest("Resolves to a disallowed address");
-
-var resp = await _httpClient.GetAsync(uri); // configure HttpClient to not auto-follow redirects, or re-validate each hop
+        var socket = new Socket(SocketType.Stream, ProtocolType.Tcp);
+        try
+        {
+            await socket.ConnectAsync(addresses, endpoint.Port, ct);
+            return new NetworkStream(socket, ownsSocket: true);
+        }
+        catch
+        {
+            socket.Dispose();
+            throw;
+        }
+    }
+};
+// Register once and reuse. HTTP/1.1 uses the callback for every new connection.
+var client = new HttpClient(handler)
+{
+    DefaultRequestVersion = HttpVersion.Version11,
+    DefaultVersionPolicy = HttpVersionPolicy.RequestVersionExact
+};
 ```
 
-- **Cloud metadata endpoints** — `169.254.169.254` (Azure Instance Metadata
-  Service, AWS/GCP metadata) must always be in the blocked range; SSRF to
-  IMDS commonly yields managed-identity tokens.
-- **Redirects** — `HttpClient`'s default handler follows redirects; a
-  first-hop allowlisted URL can 302 to an internal address. Either disable
-  `AllowAutoRedirect` and handle redirects manually (re-validating each
-  target), or use a `SocketsHttpHandler` with a custom
-  `ConnectCallback`/DNS resolution check applied to every connection, not
-  just the first.
-- **DNS rebinding** — resolve-then-connect has a TOCTOU gap; for
-  high-sensitivity cases, pin the resolved IP for the connection (custom
-  `ConnectCallback`).
+At the request boundary, require an absolute HTTPS URI on port 443, reject
+userinfo and check the hostname against the same mapping. Use this dedicated
+client with `GetAsync(uri, cancellationToken)`. Treat redirects as terminal
+responses. For services with dynamic IPs, resolve inside the connection
+callback, apply the deployment's address policy, and connect only to those
+approved IPs. Enforce the same destination policy at the egress proxy if
+the deployment requires a proxy.
 
 **False positive:** an outbound call to a fixed, hardcoded URL (your own
 payment provider, a configured webhook receiver you control) has no SSRF

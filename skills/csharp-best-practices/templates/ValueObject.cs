@@ -6,8 +6,7 @@
 //  - `readonly record struct` — structural Equals/GetHashCode for free
 //    (do NOT override these; that's reserved for entities — see
 //    references/serialization-and-identity.md)
-//  - static factory does validation; the constructor stays private so an
-//    invalid Money cannot exist
+//  - the public factories validate currency codes
 //  - `decimal` for money, never `double`/`float` (idioms.md §13)
 //  - `ToString()` per the project rule — short and human-readable
 
@@ -24,7 +23,7 @@ public readonly record struct Money
         Currency = currency;
     }
 
-    /// The only way in. Validate here so an invalid Money cannot exist.
+    /// Validate factory-created values here. As with all structs, default bypasses factories.
     public static Money Of(decimal amount, string currency)
     {
         if (currency.Length != 3 || !currency.All(char.IsUpper))
@@ -35,7 +34,7 @@ public readonly record struct Money
         return new Money(decimal.Round(amount, 2, MidpointRounding.ToEven), currency);
     }
 
-    public static Money Zero(string currency) => new(0m, currency);
+    public static Money Zero(string currency) => Of(0m, currency);
 
     // --- behavior (returns a NEW instance; never mutates) ---
 

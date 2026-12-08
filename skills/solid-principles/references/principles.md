@@ -111,28 +111,10 @@ class Square(double side) : IShape
 double Total(IEnumerable<IShape> shapes) => shapes.Sum(s => s.Area());
 ```
 
-**C# notes:** The `switch` expression form is *not always* an OCP violation.
-If the variant set is genuinely closed — `Shape` is `abstract` and every
-subtype is `sealed` and in the same assembly — drop the `_` arm. The compiler
-can then flag a missing case with warning CS8509 ("the switch expression does
-not handle all possible values") when a new subtype is added:
-
-```csharp
-abstract record Shape;
-sealed record Circle(double R) : Shape;
-sealed record Square(double Side) : Shape;
-
-double Area(Shape s) => s switch
-{
-    Circle c => Math.PI * c.R * c.R,
-    Square sq => sq.Side * sq.Side,
-    // no `_` arm: adding a new Shape subtype triggers CS8509 here
-};
-```
-
-Use polymorphism when variants are open-ended and added by other
-assemblies/teams; use the checked `switch` over a `sealed` hierarchy when they
-are closed and you *want* central updates.
+**C# notes:** A central type switch can be appropriate for a small, stable
+set of cases. C# 12/13 does not prove exhaustiveness for record subtypes.
+Include a throwing fallback and test the known cases. Use an abstract operation
+when every new concrete subtype must supply an implementation.
 
 **Over-engineering when:** you add a strategy interface and a registry for a
 two-branch `switch` that has not changed in a year. Wait for the second real
@@ -357,8 +339,7 @@ indirection for nothing.
 
 - [ ] Does each class have a single stakeholder/reason to change? (S)
 - [ ] Can a new variant be added without editing tested code — or is the
-      central `switch` expression intentional and exhaustiveness-checked
-      (`sealed` hierarchy, no `_` arm)? (O)
+      central `switch` intentional and covered by tests for each variant? (O)
 - [ ] Can every subtype stand in for its base without callers checking
       concrete types or hitting surprise throws? (L)
 - [ ] Do implementers ever stub/throw members they don't need? (I)

@@ -1,7 +1,6 @@
 # Build Plan
 
-> Required by the `tdd-specs` skill. Put this at `/docs/PLAN.md`.
-> Tests are not written until this is filled in and approved.
+> Planning workflow template. Save as `PLAN.md` in the private catalog.
 
 ## 1. Goal
 

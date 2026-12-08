@@ -1,13 +1,6 @@
 ---
 name: solid-principles
-description: >-
-  SOLID object-oriented design principles for C# projects. Use when
-  designing or refactoring classes and modules, reviewing code for design
-  smells (rigid, fragile, tightly coupled code), deciding how to split
-  responsibilities or introduce abstractions, or answering "is this good OO
-  design / which SOLID principle applies here" questions. Covers all five
-  principles with idiomatic C# before/after examples and guidance on
-  when applying them helps and when it is over-engineering.
+description: Use when a C# class changes for unrelated reasons, independent providers need an extension point, a subtype breaks a caller, or an interface forces unused dependencies. Includes before-and-after examples for each SOLID principle.
 ---
 
 # SOLID Principles in C#
@@ -18,6 +11,8 @@ where interfaces, records, pattern matching, and delegates (`Func<>`/`Action<>`)
 are the primary tools for satisfying each principle.
 
 ## How to use this skill
+
+For a growing switch, ask who owns the variants. Keep explicit cases when the application owns a closed set. Consider an extension point when independent providers need to add behavior without editing the dispatcher.
 
 1. Match the symptom in the decision guide below to a principle.
 2. Open `references/principles.md` for the full before/after C#
@@ -47,7 +42,7 @@ are the primary tools for satisfying each principle.
 | You notice… | Apply | Letter |
 |---|---|---|
 | A class changes for unrelated reasons (DB + formatting + business rules) | Single Responsibility | S |
-| Adding a new "type" means editing a growing `switch`/`if-else` | Open/Closed | O |
+| Adding an independent provider requires editing the dispatcher | Open/Closed | O |
 | A subclass throws on, no-ops, or weakens a method it inherited | Liskov Substitution | L |
 | Implementers are forced to stub methods they don't use | Interface Segregation | I |
 | Business logic `new`s a concrete DB/HTTP/SDK client directly | Dependency Inversion | D |
@@ -66,11 +61,9 @@ are the primary tools for satisfying each principle.
   `Func<User, Task>` parameter rather than an `IRepository` with one member —
   that's ISP and DIP in one move. Prefer a named interface once it has more
   than one member or needs DI-container registration.
-- **`switch` expressions over a `sealed` record hierarchy are a valid OCP
-  alternative.** When the set of variants is closed and known, a `switch`
-  expression with no `_` discard arm gives a compiler warning (CS8509) if a
-  new variant is added and a case is missed — a similar safety net to TS's
-  exhaustiveness checks.
+- Use a type switch for central dispatch over known record variants. C# 12/13
+  needs a fallback for other subtypes. Test the known cases, or use an abstract
+  operation when the compiler must require each subtype to implement it.
 - **Constructor injection (often via primary constructors) is the default DIP
   mechanism.** Pass collaborators in; let a composition root (or the built-in
   `IServiceCollection` DI container) wire concretions. Avoid `new`-ing

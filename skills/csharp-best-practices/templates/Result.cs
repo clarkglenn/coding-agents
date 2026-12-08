@@ -65,7 +65,7 @@ public static class Result
         {
             return Result<T, Exception>.Ok(await action());
         }
-        catch (Exception ex)
+        catch (Exception ex) when (ex is not OperationCanceledException)
         {
             return Result<T, Exception>.Err(ex);
         }

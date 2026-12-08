@@ -1,11 +1,11 @@
 ---
 name: user-stories
-description: Write, split, and refine agile/scrum user stories and acceptance criteria. Produces /docs/STORIES.md as the canonical backlog, formatted to feed directly into the tdd-specs skill. Use this whenever the user wants to write a user story, capture requirements as stories, "groom" or "refine" a backlog, break an epic or feature into stories, split a story that is too big, write or tighten acceptance criteria, draft a Definition of Done, or turn a vague feature request or PRD into a structured backlog — even if they don't say the words "user story" or "scrum".
+description: Write, split, and refine agile/scrum user stories and acceptance criteria. Writes the private catalog’s STORIES.md as the canonical backlog, formatted to feed directly into the tdd-specs skill. Use this whenever the user wants to write a user story, capture requirements as stories, "groom" or "refine" a backlog, break an epic or feature into stories, split a story that is too big, write or tighten acceptance criteria, draft a Definition of Done, or turn a vague feature request or PRD into a structured backlog — even if they don't say the words "user story" or "scrum".
 ---
 
 # User Stories
 
-Turn product intent into a structured, testable backlog in `/docs/STORIES.md`. The
+Turn product intent into a structured, testable backlog in `STORIES.md`. The
 output is the *input* to the `tdd-specs` skill, so the
 structure here is not cosmetic — it is a contract. Get the format right and
 stories flow into executable specs/tests and then code with no manual
@@ -14,10 +14,10 @@ reshaping.
 ## The pipeline you sit in
 
 ```
-product intent ──▶ [user-stories] ──▶ /docs/STORIES.md ──▶ [tdd-specs] ──▶ test files ──▶ code
+product intent ──▶ [user-stories] ──▶ STORIES.md ──▶ [tdd-specs] ──▶ test files ──▶ code
 ```
 
-`tdd-specs` reads `/docs/STORIES.md` and `/docs/PLAN.md` and turns stories
+`tdd-specs` reads `STORIES.md` and `PLAN.md` and turns stories
 into executable checks. Keep the acceptance criteria concrete so they can
 become ordinary test cases without reinterpretation.
 
@@ -36,6 +36,16 @@ Write acceptance criteria as Given/When/Then from the start. That single habit
 is what makes the handoff clean.
 
 ## Workflow
+
+From the consuming project root, resolve its private catalog:
+
+```sh
+python3 "<installed toolkit-init skill directory>/scripts/catalog.py"
+```
+
+Use the printed directory for the planning files below. An existing project
+`docs/` file can seed a missing private copy. Preserve the original and any
+existing private edits.
 
 ### 1. Establish context before writing
 
@@ -119,12 +129,12 @@ impose them.
   (S/M/L, or "this is too big, split it") instead of fabricated point numbers.
 - **Hand off, don't overlap:** generating the executable specs from these
   stories is `tdd-specs`'s job. Architecture/implementation planning is the
-  `Plan` agent's or `/docs/PLAN.md`'s job. Produce the backlog and point at the
+  `Plan` agent's or `PLAN.md`'s job. Produce the backlog and point at the
   next step; don't do their work here.
 
 ## Output
 
-Always write or update `/docs/STORIES.md`. If it does not exist, create it from
+Always write or update `STORIES.md`. If it does not exist, create it from
 `assets/STORIES.template.md`. If it exists, merge — preserve story IDs already
 in use (downstream specs may reference them) and append or amend rather than
 rewriting wholesale. After writing, tell the user how many stories/epics the

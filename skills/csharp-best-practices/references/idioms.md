@@ -115,6 +115,7 @@ string Describe<T>(FetchState<T> state) => state switch
     FetchState<T>.Loading => "loading…",
     FetchState<T>.Success s => $"loaded {s.Data}",   // .Data exists only here
     FetchState<T>.Failed f => $"failed: {f.Error.Message}", // .Error exists only here
+    _ => throw new ArgumentOutOfRangeException(nameof(state)),
 };
 ```
 
@@ -144,13 +145,13 @@ await GetOrderAsync(userId, orderId); // compiles — both are `Guid`
 // ✅ idiomatic
 public readonly record struct OrderId(Guid Value)
 {
-    public static OrderId New() => new(Guid.CreateVersion7());
+    public static OrderId New() => new(Guid.NewGuid());
     public override string ToString() => $"order_{Value}";
 }
 
 public readonly record struct UserId(Guid Value)
 {
-    public static UserId New() => new(Guid.CreateVersion7());
+    public static UserId New() => new(Guid.NewGuid());
     public override string ToString() => $"user_{Value}";
 }
 
@@ -174,38 +175,13 @@ costly bug class.
 
 ---
 
-## §5 Exhaustiveness checking with sealed hierarchies + warnings-as-errors
+## §5 Handling every state
 
-**Intent:** Make the compiler fail when a new case is added to a closed
-hierarchy but a `switch` wasn't updated to handle it.
-
-```csharp
-public abstract record Shape
-{
-    public sealed record Circle(double Radius) : Shape;
-    public sealed record Square(double Side) : Shape;
-}
-
-double Area(Shape shape) => shape switch
-{
-    Shape.Circle c => Math.PI * c.Radius * c.Radius,
-    Shape.Square s => s.Side * s.Side,
-    // no `_` arm: adding `Shape.Triangle` makes this CS8509 ("the switch
-    // expression does not handle all possible values"), which is an ERROR
-    // because TreatWarningsAsErrors is set — see Directory.Build.props
-};
-```
-
-**Notes:** this only works when (a) `Shape` and every member are `sealed` and
-the hierarchy lives in one place, (b) there is no `_`/default arm, and (c)
-warnings are errors (`templates/Directory.Build.props`). For hierarchies that
-*can* grow from other assemblies/teams, don't rely on this — use polymorphism
-(a virtual method on the base) instead, per `gof-patterns`'/`solid-principles`'
-OCP guidance.
-
-**Over-engineering:** never, for a genuinely closed hierarchy — this is cheap
-insurance. Do **not** add a `_ => throw new UnreachableException()` "just in
-case" arm; that arm is exactly what defeats CS8509's protection.
+C# 12/13 cannot prove that a type switch covers every subtype of an abstract
+record. List the known cases and throw for an unsupported state, as in
+`templates/DiscriminatedUnion.cs`. Exercise each case in tests. If every
+new subtype must supply an operation at compile time, declare that operation
+abstract on the base type and implement it on each concrete subtype.
 
 ---
 
@@ -563,10 +539,8 @@ reason [CA1852](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/qu
 flags unsealed internal types — most application classes (entities, services,
 exception types) aren't designed as extension points, and an unsealed class
 with no `virtual` members just invites a derived class that silently doesn't
-override anything. This is a *separate* justification from `sealed record`
-hierarchies in §3/§5, where sealing is required for the compiler's
-exhaustiveness check, not just a hygiene default — the C# docs themselves
-([Inheritance](https://learn.microsoft.com/dotnet/csharp/fundamentals/object-oriented/inheritance#preventing-further-derivation))
+override anything. Sealing a record case prevents further derivation from that case.
+The C# docs ([Inheritance](https://learn.microsoft.com/dotnet/csharp/fundamentals/object-oriented/inheritance#preventing-further-derivation))
 present `sealed` as a tool for "preventing further derivation," not a blanket
 mandate, so don't seal a type you're deliberately designing as a base class.
 
@@ -695,7 +669,7 @@ public string Describe(Order order) => order switch
   as F#'s `let` bindings. A local that's reassigned across branches is a sign
   the value should be the *result* of an expression, not the *target* of one.
 
-This is the same habit as §5's exhaustive `switch` and §15's LINQ pipelines —
+This is the same habit as §5's explicit case handling and §15's LINQ pipelines —
 all three replace "statements that mutate toward an answer" with "an
 expression that *is* the answer".
 

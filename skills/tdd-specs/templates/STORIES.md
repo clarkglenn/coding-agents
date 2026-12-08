@@ -1,9 +1,6 @@
 # User Stories
 
-> Required by the `tdd-specs` skill. Put this at `/docs/STORIES.md`.
-> Each story becomes one or more test groups. Each acceptance criterion
-> becomes one or more test cases. Each expected outcome becomes an
-> observable assertion target.
+> Planning workflow template. Save as `STORIES.md` in the private catalog.
 
 ## Story 1: <short title>
 

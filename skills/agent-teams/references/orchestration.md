@@ -4,8 +4,7 @@ Source of truth: https://code.claude.com/docs/en/agent-teams (experimental).
 
 ## Decision checklist — should this be a team?
 
-Run this before starting any non-trivial task. If ≥2 boxes are true, spawn a
-team; do not do the work serially in the lead.
+For a requested Claude Code team, use these questions to choose the lanes:
 
 - [ ] The work splits into 2+ streams that can progress independently.
 - [ ] Streams touch **different** files/modules (no shared-file write

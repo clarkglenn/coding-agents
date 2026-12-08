@@ -30,12 +30,8 @@ same rule:
   This is **not** raw SQL and is not a §injection finding — don't flag the
   lambda body as if it were a string.
 - **Stored procedure calls via `FromSqlRaw`/`FromSqlInterpolated`** —
-  parameters map to the procedure's parameters the same way; the procedure
-  itself is then `sqlserver-dba`'s concern (Rule 7: validated arguments,
-  `THROW` on bad input) — a security review of the C# call site should
-  confirm parameters are passed as parameters, and a review of the procedure
-  itself (separate skill) confirms it doesn't concatenate *its own*
-  arguments into further dynamic SQL.
+  check that the caller binds values as parameters. Review any dynamic SQL
+  inside the procedure for the same property.
 - **`System.Linq.Dynamic.Core`** (`.Where("Name == @0", value)` with a
   *property path* built from user input, e.g. `.OrderBy(userSuppliedField)`)
   — the value side is parameterized, but a user-controlled *member name*

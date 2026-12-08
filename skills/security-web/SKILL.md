@@ -36,8 +36,7 @@ the threat model. Every insecure default you accept becomes a foothold
 the next change has to step around.
 
 This skill is for *security review and secure implementation*. For general
-C# correctness use `csharp-best-practices`; for schema-level integrity use
-`sqlserver-dba`. This skill never assumes another layer will catch it.
+C# correctness use `csharp-best-practices`.
 
 ## How to use this skill (review workflow)
 
@@ -114,9 +113,8 @@ severity.
 
 5. **Outbound requests to user-influenced URLs are denied by default.**
    SSRF: allowlist host + scheme for any `HttpClient` call built from user
-   input, resolve and reject private/link-local/metadata IPs (including
-   `169.254.169.254`, the Azure/AWS metadata endpoint), and disable or
-   re-validate redirects. "We fetch the URL the user gave us" (webhooks,
+   input, connect only to approved IPs, and disable redirects or validate each
+   destination before connecting. "We fetch the URL the user gave us" (webhooks,
    image proxies, link previews) is High until proven constrained. See
    `references/backend.md`.
 

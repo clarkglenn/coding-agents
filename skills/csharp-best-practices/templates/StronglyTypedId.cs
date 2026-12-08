@@ -1,10 +1,10 @@
-// Strongly-typed (nominal) IDs — idioms.md §4. Zero runtime cost.
+// Strongly-typed (nominal) IDs — idioms.md §4.
 //
 // `Guid`/`string` IDs are structurally identical regardless of what they
 // identify, so two of them get swapped at a call site without a compile
 // error. A `readonly record struct` wrapper makes the compiler reject the
-// swap, while still being a cheap, stack-allocated value with free
-// Equals/GetHashCode/deconstruction from `record`.
+// swap, and supplies value-based
+// equality and deconstruction.
 
 using System.Text.Json;
 using System.Text.Json.Serialization;
@@ -15,8 +15,14 @@ namespace YourApp.Common;
 
 public readonly record struct OrderId(Guid Value)
 {
+#if NET9_0_OR_GREATER
     public static OrderId New() => new(Guid.CreateVersion7());
-    public static OrderId Parse(string value) => new(Guid.Parse(value));
+#else
+    public static OrderId New() => new(Guid.NewGuid());
+#endif
+    // Older DTOs used the display prefix. New DTOs and JSON use the bare GUID.
+    public static OrderId Parse(string value) => new(Guid.Parse(
+        value.StartsWith("order_", StringComparison.Ordinal) ? value.AsSpan(6) : value.AsSpan()));
 
     public override string ToString() => $"order_{Value}";
 }
@@ -29,7 +35,7 @@ public readonly record struct StripeCustomerId
 
     private StripeCustomerId(string value) => Value = value;
 
-    /// The only way in — an invalid StripeCustomerId cannot exist.
+    // Parse validates external input. default(StripeCustomerId) bypasses Parse and leaves Value null.
     public static StripeCustomerId Parse(string value)
     {
         if (!value.StartsWith("cus_", StringComparison.Ordinal))
@@ -51,7 +57,7 @@ public sealed class OrderIdJsonConverter : JsonConverter<OrderId>
         OrderId.Parse(reader.GetString()!);
 
     public override void Write(Utf8JsonWriter writer, OrderId value, JsonSerializerOptions options) =>
-        writer.WriteStringValue(value.Value.ToString());
+        writer.WriteStringValue(value.Value);
 }
 
 // --- Usage -------------------------------------------------------------

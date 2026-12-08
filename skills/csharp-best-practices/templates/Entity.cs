@@ -10,6 +10,8 @@
 //  - ToString() / explicit DTO + mapping per the project rule
 //    (references/serialization-and-identity.md), with PII redacted
 
+using YourApp.Common;
+
 namespace YourApp.Domain;
 
 public enum OrderStatus { Draft, Placed, Shipped, Cancelled }
@@ -87,7 +89,7 @@ public sealed class Order : IEquatable<Order>
 
     public OrderDto ToDto() => new()
     {
-        Id = Id.ToString(),
+        Id = Id.Value.ToString("D"),
         Status = Status.ToString(),
         Total = new MoneyDto { Amount = Total.Amount, Currency = Total.Currency },
     };
@@ -109,4 +111,4 @@ public sealed class Order : IEquatable<Order>
 //
 //   var reloaded = Order.FromDto(order.ToDto(), "a@b.com");
 //   reloaded.Ship();
-//   reloaded == order           // true — same Id, even though Status now differs
+//   reloaded.Equals(order)           // true — same Id, even though Status now differs

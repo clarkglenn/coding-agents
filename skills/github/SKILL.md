@@ -27,7 +27,7 @@ Be direct, be specific, skip the filler.
 - New feature or capability, even a small one.
 - Schema/migration change.
 - Anything that could break `main` for someone else.
-- A spec / plan task that has its own id (e.g. `T052` from `docs/PLAN.md`).
+- A spec / plan task that has its own id (e.g. `T052` from the private plan).
 
 Branch naming: `<type>/<short-slug>` — type is one of
 `feat`, `fix`, `chore`, `docs`, `refactor`, `test`. Examples:
@@ -201,6 +201,8 @@ Notes:
 - For PRs targeting a non-default base: `--base <branch>`.
 
 ## Sanity rules
+
+- Keep private planning documents and their local paths out of commits, GitHub issues and PRs. Link published issues or stories when available.
 
 - Don't push to `main` with `--force`. Ever.
 - Don't `--no-verify` to skip hooks unless explicitly asked.

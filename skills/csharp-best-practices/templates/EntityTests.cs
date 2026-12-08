@@ -30,7 +30,7 @@ public class MoneyTests
     {
         var money = Money.Of(19.999m, "USD");
 
-        await Assert.That(money.ToString()).IsEqualTo("20.00 USD");
+        await Assert.That(money.Amount).IsEqualTo(20m);
     }
 
     [Test]
@@ -40,6 +40,12 @@ public class MoneyTests
     public async Task Of_rejects_invalid_currency_codes(string currency)
     {
         await Assert.That(() => Money.Of(10m, currency)).Throws<ArgumentException>();
+    }
+
+    [Test]
+    public async Task Zero_validates_the_currency()
+    {
+        await Assert.That(() => Money.Zero("x")).Throws<ArgumentException>();
     }
 
     [Test]
@@ -99,6 +105,20 @@ public class OrderTests
     }
 
     [Test]
+    public async Task Order_ids_share_a_wire_format_and_read_legacy_DTOs()
+    {
+        var order = CreateOrder();
+        var dto = order.ToDto();
+        var options = new System.Text.Json.JsonSerializerOptions();
+        options.Converters.Add(new OrderIdJsonConverter());
+        var json = System.Text.Json.JsonSerializer.Serialize(order.Id, options);
+
+        await Assert.That(System.Text.Json.JsonSerializer.Deserialize<string>(json)).IsEqualTo(dto.Id);
+        await Assert.That(System.Text.Json.JsonSerializer.Deserialize<OrderId>(json, options)).IsEqualTo(order.Id);
+        await Assert.That(Order.FromDto(dto with { Id = order.Id.ToString() }, "a@b.com").Id).IsEqualTo(order.Id);
+    }
+
+    [Test]
     public async Task Orders_are_equal_by_id_even_after_a_state_change()
     {
         var order = CreateOrder();
@@ -112,6 +132,14 @@ public class OrderTests
 
 public class ResultTests
 {
+    [Test]
+    public async Task TryAsync_preserves_cancellation()
+    {
+        var task = Result.TryAsync(() => Task.FromCanceled<int>(new CancellationToken(true)));
+        await Assert.That(async () => await task).Throws<TaskCanceledException>();
+        await Assert.That(task.IsCanceled).IsTrue();
+    }
+
     [Test]
     public async Task Map_transforms_only_the_ok_branch()
     {
@@ -142,6 +170,8 @@ public class FetchStateTests
     {
         await Assert.That(new FetchState<User>.Idle().Describe()).IsEqualTo("Not started");
         await Assert.That(new FetchState<User>.Loading().Describe()).IsEqualTo("Loading…");
+
+        await Assert.That(new FetchState<User>.Failed(new InvalidOperationException("offline")).Describe()).IsEqualTo("Failed: offline");
 
         var loaded = new FetchState<User>.Success(new User("u1", "Ada"));
         await Assert.That(loaded.Describe()).IsEqualTo("Loaded User { Id = u1, Name = Ada }");

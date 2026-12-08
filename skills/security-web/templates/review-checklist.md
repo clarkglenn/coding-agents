@@ -42,7 +42,7 @@ Run before sign-off. For each item: pass / finding (→ `templates/finding.md`)
 - [ ] Server data projected to DTOs (no EF entities serialized directly to
       the client).
 - [ ] Outbound user-influenced URLs (`HttpClient`): scheme+host allowlist,
-      private-IP/metadata-IP block, redirects handled (SSRF).
+      connection to an approved IP, redirects handled (SSRF).
 - [ ] CORS exact-match allowlist (no `AllowAnyOrigin`+credentials, no
       `SetIsOriginAllowed(_ => true)`).
 
