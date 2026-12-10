@@ -1,0 +1,23 @@
+{
+  "layout": 2,
+  "references": {
+    "opengrep/skills": {
+      "sha": "bfbc2419225e8884a343c312b2d3b05c2106fa45",
+      "config": [
+        "*"
+      ],
+      "skills": [
+        "opengrep"
+      ]
+    },
+    "cloudflare/security-audit-skill": {
+      "sha": "c1c8a8c1471069fb0e188eeaff69b8e8db6564a8",
+      "config": [
+        "*"
+      ],
+      "skills": [
+        "security-audit"
+      ]
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "references": [
+    {
+      "repo": "opengrep/skills",
+      "skills": [
+        "*"
+      ]
+    }, {
+      "repo": "cloudflare/security-audit-skill",
+      "skills": [
+        "*"
+      ]
+    }
+  ]
+}

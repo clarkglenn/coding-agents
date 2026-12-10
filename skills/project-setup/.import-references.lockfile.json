@@ -1,0 +1,14 @@
+{
+  "layout": 2,
+  "references": {
+    "bwoty-se/knowledge": {
+      "sha": "7ac5f2de451b808b5dff6338c233035f06411a14",
+      "config": [
+        "system-docs"
+      ],
+      "skills": [
+        "system-docs"
+      ]
+    }
+  }
+}

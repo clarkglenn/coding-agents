@@ -1,0 +1,9 @@
+{
+  "list": "names",
+  "references": [
+    {
+      "repo": "backnotprop/pstack",
+      "skills": [{ "name": "*", "group": "pstack", "exclude": ["statechart", "*formal-verification-skill", "make-bot-ui"] }]
+    }
+  ]
+}

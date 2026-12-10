@@ -1,0 +1,10 @@
+{
+  "references": [
+    {
+      "repo": "bwoty-se/content-minimalApiFramework",
+      "skills": [
+        { "directory": ".agents/skills", "name": "*" }
+      ]
+    }
+  ]
+}

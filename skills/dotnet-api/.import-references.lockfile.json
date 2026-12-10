@@ -1,0 +1,21 @@
+{
+  "layout": 2,
+  "references": {
+    "bwoty-se/content-minimalApiFramework": {
+      "sha": "f2c09d7269aa8ca52cf07ddac1ff19f79582ae4a",
+      "config": [
+        {
+          "directory": ".agents/skills",
+          "name": "*"
+        }
+      ],
+      "skills": [
+        "entra-mcp",
+        "key-vault-secrets",
+        "openapi-examples-bwoty-content",
+        "user-menu",
+        "version-json"
+      ]
+    }
+  }
+}
