@@ -5,27 +5,7 @@ description: Use when a C# class changes for unrelated reasons, independent prov
 
 # SOLID Principles in C#
 
-Five principles of object-oriented design (Robert C. Martin) that keep code
-flexible, testable, and resistant to rot — adapted to idiomatic C# (.NET),
-where interfaces, records, pattern matching, and delegates (`Func<>`/`Action<>`)
-are the primary tools for satisfying each principle.
-
-## How to use this skill
-
-For a growing switch, ask who owns the variants. Keep explicit cases when the application owns a closed set. Consider an extension point when independent providers need to add behavior without editing the dispatcher.
-
-1. Match the symptom in the decision guide below to a principle.
-2. Open `references/principles.md` for the full before/after C#
-   example and the "when this is over-engineering" note for that principle.
-3. Apply the smallest change that removes the actual pain. SOLID is a
-   response to *demonstrated* change pressure, not a checklist to apply
-   preemptively. A 30-line app does not need an interface per class.
-
-## Reference file
-
-- `references/principles.md` — all five principles (SRP, OCP, LSP, ISP, DIP)
-  with motivation, a bad example, a refactor, C#-specific notes, and
-  when *not* to apply each.
+Identify the caller whose contract breaks or the change that requires edits in unrelated classes. When considering a new interface, apply pstack's `principle-laziness-protocol` first. For a growing switch, ask who owns the variants. Keep explicit cases for a closed set. Consider an extension point when independent providers need to add behavior. Use `references/principles.md` for the matching example.
 
 ## The five principles
 

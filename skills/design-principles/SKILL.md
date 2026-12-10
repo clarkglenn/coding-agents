@@ -5,46 +5,7 @@ description: Use when one change touches unrelated modules, callers reach throug
 
 # Design Principles in C# (beyond SOLID & GoF)
 
-The design heuristics that predate and underpin SOLID: how to measure and
-reduce coupling, maximize cohesion, avoid premature/false abstraction, and keep
-objects in charge of their own data — adapted to idiomatic C#.
-
-## 🎯 Why: Design for Change
-
-The goal of writing software is to be able to **change it safely**. Coupling
-is the cost of the next change; cohesion is its locality. Tell-Don't-Ask,
-Demeter, encapsulation, composition-over-inheritance — all of these exist
-to shrink the blast radius of an edit. DRY and YAGNI cut both ways: too
-little abstraction and a change ripples; too much and the seam is in the
-wrong place. Pick the abstraction that makes the *next* diff small.
-
-## Scope — how this differs from the other two skills
-
-- **`solid-principles`** owns SRP, OCP, LSP, ISP, DIP. This skill does **not**
-  re-explain those. Where a principle here is adjacent (Separation of Concerns
-  ≈ SRP at the architecture level; Program-to-an-Interface ≈ DIP/ISP), the
-  reference file states the distinction and defers to `solid-principles`.
-- **`gof-patterns`** owns the 23 named patterns. This skill explains the
-  *forces* (coupling, cohesion, Tell-Don't-Ask) that motivate those patterns
-  but never re-documents a pattern. "Composition over inheritance" here is the
-  general principle; the patterns that apply it (Strategy, Decorator) live in
-  `gof-patterns`.
-
-## How to use this skill
-
-Trace one concrete change through its callers. Identify which modules must change together and which caller would become simpler after the edit. For a specific substitution or extension problem, use [solid-principles](../solid-principles/SKILL.md).
-
-1. Match the symptom in the decision guide to a principle.
-2. Open `references/principles.md` for that principle's full before/after
-   C# example and its "when this is over-engineering" note.
-3. Apply the smallest change that removes real pain. These are heuristics that
-   trade off against each other (DRY vs. coupling, YAGNI vs. extensibility) —
-   resolve the conflict in favor of the code that is cheapest to change *now*.
-
-## Reference file
-
-- `references/principles.md` — all principles with intent, a smell, a bad
-  example, a refactor, C#-specific notes, and when *not* to apply.
+Trace one change through its callers. When layers or shared mutable state make it hard to follow, apply pstack's `principle-minimize-reader-load`. Use the decision guide to identify the coupling or ownership issue. Open the matching section of `references/principles.md` for a C# example and its trade-offs.
 
 ## The principles
 

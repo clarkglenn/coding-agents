@@ -5,30 +5,7 @@ description: Use when choosing between named design patterns, implementing one i
 
 # Gang of Four Patterns in C#
 
-The 23 classic design patterns from *Design Patterns: Elements of Reusable
-Object-Oriented Software* (Gamma, Helm, Johnson, Vlissides), adapted to
-idiomatic C# (.NET).
-
-## 🎯 Why: Design for Change
-
-The goal of writing software is to be able to **change it safely**. Every
-GoF pattern is a named seam that isolates one axis of change: Strategy
-hides algorithm choice, Adapter hides a vendor swap, Observer hides who's
-listening, Factory hides what's instantiated. Reach for a pattern when
-you have a *demonstrated* axis of change to absorb. A pattern installed
-speculatively adds coupling without buying any change-safety.
-
-## How to use this skill
-
-Identify what varies independently and the caller that needs that flexibility. For interchangeable behavior, try a delegate first. A Strategy interface earns its place when callers need a shared contract beyond a single function.
-
-1. Identify the *kind* of problem from the decision guide below.
-2. Open the matching reference file for the full C# example and the
-   "when to use / when not to" notes.
-3. Prefer the simplest construct that solves the problem. In C#, a
-   `Func<>`/`Action<>`, a record, or pattern matching over a closed hierarchy
-   often beats a class-heavy pattern. Reach for a GoF pattern when the
-   indirection earns its keep.
+Identify what varies independently and the caller that needs that flexibility. Apply pstack's `principle-laziness-protocol` when considering another layer. For interchangeable behavior, try a delegate first. Use the decision guide to select a pattern, then open its reference for the C# example and trade-offs.
 
 ## Reference files
 

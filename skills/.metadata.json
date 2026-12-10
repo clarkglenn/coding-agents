@@ -121,30 +121,30 @@
     "skillshare": {
       "source": "github.com/runkids/skillshare/skills/skillshare",
       "type": "github-subdir",
-      "installed_at": "2026-12-04T14:52:42.346464+01:00",
+      "installed_at": "2026-12-08T14:10:42.516635+01:00",
       "repo_url": "https://github.com/runkids/skillshare.git",
       "subdir": "skills/skillshare",
-      "version": "28d2f1f",
-      "tree_hash": "e416cc95ee15092b78409074ea5174c54c69efbb",
-      "commit": "28d2f1f5e87683572edda2866c354fd4eac57349",
+      "version": "47c9508",
+      "tree_hash": "68e97f1a7557c60179561f70320c6b583ed7386e",
+      "commit": "47c9508d9fa89b6edfe1be736765a337261bd7d7",
       "file_hashes": {
-        "SKILL.md": "sha256:a8f5d22912a88eaf8670002640186e14b515e926cc38ac7d06598ac13a7a6a8f",
-        "references/TROUBLESHOOTING.md": "sha256:6964001f3f1fcbaadf0daae7478724ffd12196c20c7b3762876385670660cd99",
+        "SKILL.md": "sha256:29245dd89b0f5d02db04d4b6a06d11b6e4e9bf4bb1655534b928c7683fc2b0d6",
+        "references/TROUBLESHOOTING.md": "sha256:b77e0e5df65150659c09f440f5690269fa9167ee64c0176f7cc971e3ba1cb2b9",
         "references/audit-review.md": "sha256:8ce54d8440a56078da8d7a1849000ae985346c950de3c49164eab21049ff2924",
         "references/audit.md": "sha256:ccd919883c202be50105160d47f9b9d0c5b09a0b0b75de305e291688be071782",
         "references/backup.md": "sha256:d794b66b18120cfaae0dcb3773031a08426895fd618d02393337a1eb57f98f6f",
-        "references/extras.md": "sha256:0845bb01f48b1ee6c91eee756319e301b224cec0f944b90dbee370934d0dbb57",
-        "references/hooks.md": "sha256:bec373f3ee9c10b81b0064d2f20ff7163d320917ee234c846eeb0e20db04d06c",
+        "references/extras.md": "sha256:6956854a58e667338edb4e471417b9251734745c08640f5b960f3a93960dec15",
+        "references/hooks.md": "sha256:097a3ff6cd3af76f0f175438639e17336af5b47d92fd33b3e6421dfb7e9f620f",
         "references/init.md": "sha256:bd5206d3f614c6c32b1c930cc07dd93fe893bb041838af12b612f17f55af78e3",
-        "references/install.md": "sha256:0006ac4c3e107c91bb496117d8d952b396b30e71b79695980578e677f97b1546",
+        "references/install.md": "sha256:639943cdf118d7d17713e48f2e8f81a8185727ab7cf27187d19e5e02319ae760",
         "references/log.md": "sha256:f726e59328ac1cb367cd7d5eaa257149d7f56ef5c650d9e0f9c7a091c0f9c442",
-        "references/mcp.md": "sha256:386cd9a9dbca072d0629ab941a846b213997be543ced85e3a93c61d0c1a497f4",
+        "references/mcp.md": "sha256:d8d65a2e8bd7d7b2630e3c4024ed4d52474bbfa07a1c1f278067911689c33e6c",
         "references/memory-review.md": "sha256:e9fabed005f282c6702788bfe1a01aeca986184d48eadccf3ef0e9f4e465f5e3",
         "references/native-agents.md": "sha256:31b8b5255344310cf259dac99eff19e609ca3d6b99558e66a7cbe5033e2f02d4",
-        "references/plugins.md": "sha256:65aeee8386e1342e3a721192c0877421f763f29cab36811250073bbde78e085c",
-        "references/status.md": "sha256:c9e9086ecb35d68a5a95ad87d5c5f803412565372984c040024ae3544589dfd6",
-        "references/sync.md": "sha256:59c80f77226c0e45782291dbe5859f2ea082657502f08099a6b6408a08157a7c",
-        "references/targets.md": "sha256:f0b2db33056ee697402b3fbcc172379ab25490751237d0159168a56d6778613f",
+        "references/plugins.md": "sha256:c021cd252cb534078cc655387282ef371e350ed4a8a2f8e4ac823eb89a118113",
+        "references/status.md": "sha256:3e7bd3c3151a1c816626c24c0565b0e4a00407dad21f9260410b79b19cb64e5c",
+        "references/sync.md": "sha256:6feaeab8731bdf7dc0a68eef9b08b4c66c42d61dd7623c47ec0fd9afec417bd5",
+        "references/targets.md": "sha256:ddfbda39887b5fe3550228fa1df2f1260b51af83044e2faabc48569cb13e65c7",
         "references/trash.md": "sha256:2c708df8e50b415b51713bddfbdb8ea95620e35ed49110946fcfcd0047c66945",
         "scripts/run.sh": "sha256:e434ebdb7d3ae0b37c00ddc36687bc975da9e766b8cb863f9aed9a624ebbdfa9"
       }
@@ -208,5 +208,13 @@
         "references/invest-and-quality.md": "sha256:d9691922445b4bfd1d8252402caff032fc4a512a049ca28e9e1b45e9fc4cd609"
       }
     }
-  }
+  },
+  "source_baselines": [
+    {
+      "repo_url": "https://github.com/runkids/skillshare.git",
+      "skills": [
+        "skills/skillshare"
+      ]
+    }
+  ]
 }
